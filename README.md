@@ -143,11 +143,11 @@ Tools for finding classic publishing sites before SharePoint Online blocks them 
 
 ### SharePoint HTML Pages
 
-Sample HTML pages you can upload to the Site Pages library of a SharePoint site with HTML pages enabled.
+Reports on SharePoint HTML pages and Dashboard (HTML) views, plus sample HTML pages to upload.
 
-- **Files:** `mst-it-service-desk-help.html` and `mst-new-starter-first-30-days.html` (no PowerShell yet; the reporting functions come with the admin post)
-- **Features:** Single-file pages with inline CSS and JavaScript that work inside SharePoint's sandboxed HTML page frame.
-- **Requirements:** A SharePoint site where HTML pages are enabled and HTML files are allowed in Site Pages.
+- **Scripts:** `Get-MttHtmlPage.ps1` and `Get-MttHtmlView.ps1` (module-ready functions); sample pages `mst-it-service-desk-help.html` and `mst-new-starter-first-30-days.html`
+- **Features:** HTML pages per site with publish state, size, author and unique permissions, the Allow HTML files (HtmlPages feature) state, and every Dashboard view with item count and the columns its live data reads.
+- **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x with your own Entra app, and read access to the site.
 - **Documentation:** [SharePoint HTML Pages](./SharePoint-HTML-Pages/README.md)
 
 ### Microsoft Graph sharedWithMe Retirement

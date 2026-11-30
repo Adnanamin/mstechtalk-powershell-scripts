@@ -1,6 +1,6 @@
-# SharePoint HTML pages: sample pages
+# SharePoint HTML pages: report functions and sample pages
 
-Two sample HTML pages used in the MSTechTalk series on SharePoint HTML pages. Upload either one to the **Site Pages** library of a SharePoint site where HTML pages are enabled, then open it from the library to see how SharePoint renders it.
+Two report functions and two sample HTML pages from the MSTechTalk series on SharePoint HTML pages. Upload either sample page to the **Site Pages** library of a SharePoint site where HTML pages are enabled, then open it from the library to see how SharePoint renders it.
 
 | File | What it shows |
 |---|---|
@@ -11,7 +11,28 @@ Both pages are a single file with inline CSS and JavaScript and no external scri
 
 Meridian Summit Technologies (MST) is a fictional company used on the author's demo tenant. Change the text, links and colours to match your own organisation before you use a page.
 
-## How to use them
+## Report functions (PnP PowerShell, read-only)
+
+| Script | What it returns |
+|---|---|
+| `Get-MttHtmlPage.ps1` | Every .html/.htm page in Site Pages, with version, published or draft, size, author, dates and (with `-IncludePermission`) unique permissions. Each row also says whether the HtmlPages feature (Allow HTML files) is on for the site. |
+| `Get-MttHtmlView.ps1` | Every Dashboard (HTML) view on the site's lists and libraries, with item count, default view flag, stored HTML size and the columns its live data reads. A list over 5,000 items is the one to check first. |
+
+Requirements: PowerShell 7.4 or later, PnP.PowerShell 3.x, your own Entra app registration, and read access to the site (site collection admin to see every page and view). Neither function connects or exports: sign in first, then pipe to `Export-Csv`.
+
+```powershell
+$SiteURL  = "https://contoso.sharepoint.com/sites/Projects"   # Replace with your own
+$ClientId = "<your-entra-app-client-id>"                       # Replace with your own
+Connect-PnPOnline -Url $SiteURL -Interactive -ClientId $ClientId
+. .\Get-MttHtmlPage.ps1
+. .\Get-MttHtmlView.ps1
+Get-MttHtmlPage -SiteUrl $SiteURL -IncludePermission | Export-Csv .\HtmlPages.csv -NoTypeInformation -Encoding UTF8
+Get-MttHtmlView -SiteUrl $SiteURL | Export-Csv .\HtmlViews.csv -NoTypeInformation -Encoding UTF8
+```
+
+Tested on 30 November 2026 with PowerShell 7.6 and PnP.PowerShell 3.5.0 on five sites of the author's demo tenant.
+
+## Sample pages: how to use them
 
 1. Download the `.html` file (open it on GitHub and choose **Download raw file**).
 2. In your SharePoint site, go to **Site contents** > **Site Pages**.
@@ -25,4 +46,4 @@ Prefer to let Copilot build the page? The blog post covers both routes.
 - [How to create HTML pages in SharePoint with Copilot or your own file](https://mstechtalk.com/create-html-pages-sharepoint-copilot/)
 - [Copilot prompts that build better SharePoint HTML pages](https://mstechtalk.com/copilot-prompts-sharepoint-html-pages/)
 
-The PowerShell reporting functions for HTML pages and dashboard views will be added to this folder with the admin post.
+- [SharePoint HTML pages and views: admin controls, security and PowerShell](https://mstechtalk.com/sharepoint-html-pages-admin-governance-powershell/)
