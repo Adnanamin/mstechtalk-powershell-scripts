@@ -141,6 +141,15 @@ Tools for finding classic publishing sites before SharePoint Online blocks them 
 - **Requirements:** PnP.PowerShell 3.x with your own Entra app, the SharePoint Administrator role and read access to each site.
 - **Documentation:** [SharePoint Classic Publishing](./SharePoint-Classic-Publishing/README.md)
 
+### SharePoint HTML Pages
+
+Sample HTML pages you can upload to the Site Pages library of a SharePoint site with HTML pages enabled.
+
+- **Files:** `mst-it-service-desk-help.html` and `mst-new-starter-first-30-days.html` (no PowerShell yet; the reporting functions come with the admin post)
+- **Features:** Single-file pages with inline CSS and JavaScript that work inside SharePoint's sandboxed HTML page frame.
+- **Requirements:** A SharePoint site where HTML pages are enabled and HTML files are allowed in Site Pages.
+- **Documentation:** [SharePoint HTML Pages](./SharePoint-HTML-Pages/README.md)
+
 ### Microsoft Graph sharedWithMe Retirement
 
 Tools for moving off the Graph file endpoints that stop returning data after November 2026.
