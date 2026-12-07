@@ -30,6 +30,10 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Find-MttDeprecatedGraphEndpoint.ps1` | [Graph-SharedWithMe-Retirement](./Graph-SharedWithMe-Retirement/) | Local script files | None | [Graph sharedWithMe retirement](https://mstechtalk.com/graph-sharedwithme-recent-retired-search-api/) |
 | `Get-MttRecentDocument.ps1` | [Graph-SharedWithMe-Retirement](./Graph-SharedWithMe-Retirement/) | User | Graph | [Graph sharedWithMe retirement](https://mstechtalk.com/graph-sharedwithme-recent-retired-search-api/) |
 | `New-GuestInvitation.ps1` *(changes data)* | [SharePoint-OTP-Retirement](./SharePoint-OTP-Retirement/) | User | Graph | [SharePoint OTP retirement: guest access denied](https://mstechtalk.com/sharepoint-otp-retirement-guest-access-denied/) |
+| `Invoke-GovernanceReport.ps1` | [SharePoint-Governance](./SharePoint-Governance/) | Tenant, Site | SPO, PnP (Graph optional) | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
+| `Get-MttSitePermission.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
+| `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
+| `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
 
 **Level** is what a script reports on. **Requires** is the sign-in it needs:
 
@@ -149,6 +153,16 @@ Reports on SharePoint HTML pages and Dashboard (HTML) views, plus sample HTML pa
 - **Features:** HTML pages per site with publish state, size, author and unique permissions, the Allow HTML files (HtmlPages feature) state, and every Dashboard view with item count and the columns its live data reads.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x with your own Entra app, and read access to the site.
 - **Documentation:** [SharePoint HTML Pages](./SharePoint-HTML-Pages/README.md)
+
+### SharePoint Governance
+
+Scripts for the MSTechTalk SharePoint governance series: a read-only runner that produces every governance report, the report functions it uses, and change scripts that plan first and change only with `-Apply`.
+
+- **Scripts:** `Invoke-GovernanceReport.ps1` (read-only runner), `Get-MttSitePermission.ps1`, `Get-MttSiteOwner.ps1` and `Get-MttSharingSetting.ps1` (module-ready functions)
+- **Features:** Sites, sharing settings, baseline settings, storage, site permissions, owners and Anyone links saved as CSV files, with a per-site summary of what needs attention.
+- **Requirements:** PowerShell 7.4 or later, SharePoint Online Management Shell, PnP.PowerShell 3.x with your own Entra app registration, Microsoft Graph optional.
+- **Documentation:** [SharePoint Governance](./SharePoint-Governance/README.md)
+- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
 
 ### Microsoft Graph sharedWithMe Retirement
 

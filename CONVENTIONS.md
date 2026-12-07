@@ -13,6 +13,8 @@ The goal is a public, read-only PowerShell module, **MSTechTalk.M365**, assemble
 
 If a script both reads and changes, it is a change script.
 
+A **runner** (for example `Invoke-GovernanceReport.ps1`) is a standalone, read-only script that signs in, calls several report functions and saves their output as CSV files. It uses the `Invoke` verb, no `Mtt` prefix, and stays outside the module.
+
 ## Report functions
 
 ### Files and names
