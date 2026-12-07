@@ -172,7 +172,7 @@ Scripts for the MSTechTalk SharePoint governance series: a read-only runner that
 - **Features:** Sites, sharing settings, baseline settings, storage, site permissions, owners and Anyone links saved as CSV files, with a per-site summary of what needs attention.
 - **Requirements:** PowerShell 7.4 or later, SharePoint Online Management Shell, PnP.PowerShell 3.x with your own Entra app registration, Microsoft Graph optional.
 - **Documentation:** [SharePoint Governance](./SharePoint-Governance/README.md)
-- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/)
+- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/), [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/)
 
 ### Microsoft Graph sharedWithMe Retirement
 
