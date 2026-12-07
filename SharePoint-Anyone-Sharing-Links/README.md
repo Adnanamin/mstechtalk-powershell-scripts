@@ -102,3 +102,17 @@ These scripts are provided as-is, without warranties. Review the code and test i
 ## Related article
 
 - [How to find Anyone links on a SharePoint site with PnP PowerShell](https://mstechtalk.com/find-anyone-links-sharepoint-pnp-powershell/)
+
+## Change script: Remove-AnyoneSharingLink.ps1 (changes data)
+
+> **Warning:** with `-Apply` this script deletes Anyone links. People who use a deleted link lose access, and a deleted link can't be restored; the owner has to share the file again.
+
+It reads a `Get-MttAnyoneSharingLink` CSV, groups the rows by `LinkId` and writes a plan of the links it would delete. `-NoExpiryOnly` keeps links that have an expiry date, and `-EditOnly` keeps view-only links.
+
+```powershell
+Get-MttAnyoneSharingLink -SiteUrl $SiteUrl | Export-Csv .\AnyoneLinks.csv -NoTypeInformation -Encoding UTF8
+.\Remove-AnyoneSharingLink.ps1 -SiteUrl $SiteUrl -ClientId $ClientId -CsvPath .\AnyoneLinks.csv -NoExpiryOnly
+.\Remove-AnyoneSharingLink.ps1 -SiteUrl $SiteUrl -ClientId $ClientId -CsvPath .\AnyoneLinks.csv -NoExpiryOnly -Apply
+```
+
+Tested in plan mode (no `-Apply`) on 6 December 2026 on the author's demo tenant. Covered in [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/).

@@ -29,6 +29,21 @@ Get-MttSharingSetting | Export-Csv .\SharingSettings.csv -NoTypeInformation -Enc
 
 Tested on 6 December 2026 on the author's demo tenant (PowerShell 7.6, SharePoint Online Management Shell 16.0.27814.12015).
 
+## Change script: Set-SiteSharing.ps1 (changes data)
+
+> **Warning:** with `-Apply` this script changes the external sharing setting of the sites you name. Lowering a site from Anyone stops its Anyone links working. Run it without `-Apply` first.
+
+It writes a plan CSV with each site's current and new setting. A row that would make a site more open than the tenant allows is marked Blocked and skipped. With `-Apply` it asks you to confirm each site.
+
+```powershell
+.\Set-SiteSharing.ps1 -AdminUrl https://contoso-admin.sharepoint.com -SiteUrl https://contoso.sharepoint.com/sites/Projects -SharingCapability ExternalUserSharingOnly
+.\Set-SiteSharing.ps1 -AdminUrl https://contoso-admin.sharepoint.com -SiteUrl https://contoso.sharepoint.com/sites/Projects -SharingCapability ExternalUserSharingOnly -Apply
+```
+
+To undo, run it again with the `CurrentValue` from the plan CSV.
+
+Tested in plan mode (no `-Apply`) on 6 December 2026 on the author's demo tenant.
+
 ## Blog post
 
-[SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+[SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/)

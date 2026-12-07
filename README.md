@@ -36,7 +36,9 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttSitePermission.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/) |
 | `Remove-DirectUserGrant.ps1` *(changes data)* | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/) |
 | `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/) |
-| `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
+| `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
+| `Set-SiteSharing.ps1` *(changes data)* | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Site | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
+| `Remove-AnyoneSharingLink.ps1` *(changes data)* | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site | PnP | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 
 **Level** is what a script reports on. **Requires** is the sign-in it needs:
 
@@ -179,11 +181,11 @@ Reports on SharePoint HTML pages and Dashboard (HTML) views, plus sample HTML pa
 
 Scripts for the MSTechTalk SharePoint governance series: a read-only runner that produces every governance report, the report functions it uses, and change scripts that plan first and change only with `-Apply`.
 
-- **Scripts:** `Invoke-GovernanceReport.ps1` (read-only runner), `Get-MttSitePermission.ps1`, `Get-MttSiteOwner.ps1` and `Get-MttSharingSetting.ps1` (module-ready functions); change script `Remove-DirectUserGrant.ps1`
+- **Scripts:** `Invoke-GovernanceReport.ps1` (read-only runner), `Get-MttSitePermission.ps1`, `Get-MttSiteOwner.ps1` and `Get-MttSharingSetting.ps1` (module-ready functions); change scripts `Remove-DirectUserGrant.ps1`, `Set-SiteSharing.ps1` and `Remove-AnyoneSharingLink.ps1`
 - **Features:** Sites, sharing settings, baseline settings, storage, site permissions, owners and Anyone links saved as CSV files, with a per-site summary of what needs attention.
 - **Requirements:** PowerShell 7.4 or later, SharePoint Online Management Shell, PnP.PowerShell 3.x with your own Entra app registration, Microsoft Graph optional.
 - **Documentation:** [SharePoint Governance](./SharePoint-Governance/README.md)
-- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/), [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/), [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/)
+- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/), [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/), [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/), [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/)
 
 ### Microsoft Graph sharedWithMe Retirement
 

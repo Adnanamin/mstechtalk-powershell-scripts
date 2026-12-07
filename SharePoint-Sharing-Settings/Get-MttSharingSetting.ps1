@@ -46,7 +46,7 @@ function Get-MttSharingSetting {
         No #Requires -Modules line: in PowerShell 7 that line would load the module without
         -UseWindowsPowerShell, so the function checks for it in begin instead.
     .LINK
-        https://mstechtalk.com/sharepoint-governance-plan-assessment/
+        https://mstechtalk.com/sharepoint-external-sharing-governance/
     #>
     [CmdletBinding()]
     [OutputType('MSTechTalk.SharingSetting')]
