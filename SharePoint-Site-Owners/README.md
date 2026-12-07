@@ -34,4 +34,4 @@ Tested on 6 December 2026 on six sites of the author's demo tenant (PowerShell 7
 
 ## Blog post
 
-[SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+[SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/)

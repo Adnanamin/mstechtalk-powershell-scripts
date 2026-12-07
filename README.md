@@ -33,7 +33,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `New-GuestInvitation.ps1` *(changes data)* | [SharePoint-OTP-Retirement](./SharePoint-OTP-Retirement/) | User | Graph | [SharePoint OTP retirement: guest access denied](https://mstechtalk.com/sharepoint-otp-retirement-guest-access-denied/) |
 | `Invoke-GovernanceReport.ps1` | [SharePoint-Governance](./SharePoint-Governance/) | Tenant, Site | SPO, PnP (Graph optional) | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
 | `Get-MttSitePermission.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
-| `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
+| `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/) |
 | `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
 
 **Level** is what a script reports on. **Requires** is the sign-in it needs:
@@ -172,7 +172,7 @@ Scripts for the MSTechTalk SharePoint governance series: a read-only runner that
 - **Features:** Sites, sharing settings, baseline settings, storage, site permissions, owners and Anyone links saved as CSV files, with a per-site summary of what needs attention.
 - **Requirements:** PowerShell 7.4 or later, SharePoint Online Management Shell, PnP.PowerShell 3.x with your own Entra app registration, Microsoft Graph optional.
 - **Documentation:** [SharePoint Governance](./SharePoint-Governance/README.md)
-- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/)
 
 ### Microsoft Graph sharedWithMe Retirement
 

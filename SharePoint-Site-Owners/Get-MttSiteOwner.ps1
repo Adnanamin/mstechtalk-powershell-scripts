@@ -52,7 +52,7 @@ function Get-MttSiteOwner {
         Level:       Site, User
         Tested:      6 December 2026 on six sites of the author's demo tenant (PowerShell 7.6, PnP.PowerShell 3.5.0), with Graph
     .LINK
-        https://mstechtalk.com/sharepoint-governance-plan-assessment/
+        https://mstechtalk.com/sharepoint-site-owners-report-policy/
     #>
     [CmdletBinding()]
     [OutputType('MSTechTalk.SiteOwner')]
