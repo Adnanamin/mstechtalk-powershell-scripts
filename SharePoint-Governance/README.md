@@ -48,6 +48,14 @@ The site reports sign in to each site in turn, so start with a filter or a short
 
 Tested on 6 December 2026 on six sites of the author's demo tenant (PowerShell 7.6, PnP.PowerShell 3.5.0).
 
-## Blog post
+## Blog posts
 
-[SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+1. [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+2. [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/)
+3. [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/)
+4. [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/)
+5. [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/)
+6. [Find SharePoint oversharing before Copilot does](https://mstechtalk.com/sharepoint-oversharing-copilot-data-access-governance/)
+7. [SharePoint site lifecycle: inactive sites and storage](https://mstechtalk.com/sharepoint-site-lifecycle-inactive-sites/)
+8. [A monthly SharePoint governance review in 30 minutes](https://mstechtalk.com/sharepoint-governance-monthly-review/)
+
