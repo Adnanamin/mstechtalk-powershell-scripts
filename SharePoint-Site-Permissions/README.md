@@ -31,6 +31,23 @@ Get-MttSitePermission -SiteUrl $SiteUrl | Export-Csv .\SitePermissions.csv -NoTy
 
 Tested on 6 December 2026 on six sites of the author's demo tenant (PowerShell 7.6, PnP.PowerShell 3.5.0).
 
+## Change script: Remove-DirectUserGrant.ps1 (changes data)
+
+> **Warning:** with `-Apply` this script changes who has access to the site. Run it without `-Apply` first, read the plan CSV, and test on one site.
+
+It replaces each direct user grant on the site with membership of the matching site group: Full Control goes to the Owners group, Edit or Contribute to Members, Read to Visitors. Then it removes the direct grant. `-RemoveOnly` removes the grant without adding the user to a group, and `-User` limits the run to one account.
+
+```powershell
+# Plan only: writes the plan CSV and changes nothing
+.\Remove-DirectUserGrant.ps1 -SiteUrl $SiteUrl -ClientId $ClientId
+# Apply, asking to confirm each change
+.\Remove-DirectUserGrant.ps1 -SiteUrl $SiteUrl -ClientId $ClientId -Apply
+```
+
+To undo, give the user back the permission level shown in the plan CSV (site **Settings** > **Site permissions** > **Advanced permissions settings** > **Grant permissions**) and remove them from the group.
+
+Tested in plan mode (no `-Apply`) on 6 December 2026 on the author's demo tenant.
+
 ## Blog post
 
-[SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/)
+[SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/)

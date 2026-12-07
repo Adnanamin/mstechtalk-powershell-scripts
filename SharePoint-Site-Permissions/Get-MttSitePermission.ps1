@@ -57,7 +57,7 @@ function Get-MttSitePermission {
         Level:       Site
         Tested:      6 December 2026 on six sites of the author's demo tenant (PowerShell 7.6, PnP.PowerShell 3.5.0)
     .LINK
-        https://mstechtalk.com/sharepoint-governance-plan-assessment/
+        https://mstechtalk.com/sharepoint-permissions-governance-direct-access/
     #>
     [CmdletBinding()]
     [OutputType('MSTechTalk.SitePermission')]
