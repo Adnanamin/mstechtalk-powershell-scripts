@@ -40,6 +40,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Set-SiteSharing.ps1` *(changes data)* | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Site | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 | `Remove-AnyoneSharingLink.ps1` *(changes data)* | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site | PnP | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 | `Start-MttDagReport.ps1` | [SharePoint-Data-Access-Governance](./SharePoint-Data-Access-Governance/) | Tenant | SPO | [Find SharePoint oversharing before Copilot does](https://mstechtalk.com/sharepoint-oversharing-copilot-data-access-governance/) |
+| `Set-SiteLockState.ps1` *(changes data)* | [SharePoint-Site-Lifecycle](./SharePoint-Site-Lifecycle/) | Site | SPO | [SharePoint site lifecycle: inactive sites and storage](https://mstechtalk.com/sharepoint-site-lifecycle-inactive-sites/) |
 
 **Level** is what a script reports on. **Requires** is the sign-in it needs:
 
@@ -182,11 +183,11 @@ Reports on SharePoint HTML pages and Dashboard (HTML) views, plus sample HTML pa
 
 Scripts for the MSTechTalk SharePoint governance series: a read-only runner that produces every governance report, the report functions it uses, and change scripts that plan first and change only with `-Apply`.
 
-- **Scripts:** `Invoke-GovernanceReport.ps1` (read-only runner), `Get-MttSitePermission.ps1`, `Get-MttSiteOwner.ps1`, `Get-MttSharingSetting.ps1` and `Start-MttDagReport.ps1` (module-ready functions); change scripts `Remove-DirectUserGrant.ps1`, `Set-SiteSharing.ps1` and `Remove-AnyoneSharingLink.ps1`
+- **Scripts:** `Invoke-GovernanceReport.ps1` (read-only runner), `Get-MttSitePermission.ps1`, `Get-MttSiteOwner.ps1`, `Get-MttSharingSetting.ps1` and `Start-MttDagReport.ps1` (module-ready functions); change scripts `Remove-DirectUserGrant.ps1`, `Set-SiteSharing.ps1`, `Remove-AnyoneSharingLink.ps1` and `Set-SiteLockState.ps1`
 - **Features:** Sites, sharing settings, baseline settings, storage, site permissions, owners and Anyone links saved as CSV files, with a per-site summary of what needs attention.
 - **Requirements:** PowerShell 7.4 or later, SharePoint Online Management Shell, PnP.PowerShell 3.x with your own Entra app registration, Microsoft Graph optional.
 - **Documentation:** [SharePoint Governance](./SharePoint-Governance/README.md)
-- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/), [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/), [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/), [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/), [Find SharePoint oversharing before Copilot does](https://mstechtalk.com/sharepoint-oversharing-copilot-data-access-governance/)
+- **Series:** [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/), [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/), [Control SharePoint site creation and site structure](https://mstechtalk.com/sharepoint-site-creation-governance/), [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/), [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/), [Find SharePoint oversharing before Copilot does](https://mstechtalk.com/sharepoint-oversharing-copilot-data-access-governance/), [SharePoint site lifecycle: inactive sites and storage](https://mstechtalk.com/sharepoint-site-lifecycle-inactive-sites/)
 
 ### Microsoft Graph sharedWithMe Retirement
 
