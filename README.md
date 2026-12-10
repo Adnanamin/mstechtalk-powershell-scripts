@@ -10,6 +10,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 |---|---|---|---|---|
 | `Get-MttCopilotUsage.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant, User | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
 | `Get-MttCopilotAgent.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
+| `Get-MttEnterpriseAppPermission.ps1` | [Entra-App-Permissions](./Entra-App-Permissions/) | Tenant | Graph | [What can Gemini Enterprise do in your Microsoft 365 tenant?](https://mstechtalk.com/gemini-enterprise-microsoft-365-permissions/) |
 | `Get-MttCopilotContainer.ps1` | [Copilot-Workspaces-Storage](./Copilot-Workspaces-Storage/) | Tenant | SPO | [Copilot Workspaces for admins](https://mstechtalk.com/copilot-workspaces-admin-storage-security/) |
 | `Get-MttCopilotBlockedSite.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant, Site | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
 | `Start-MttRcdInsightsReport.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
@@ -54,6 +55,15 @@ Tools for reporting on Microsoft 365 Copilot usage and discovering agents in you
 - **Features:** Copilot usage per user with last activity per app and prompt counts, and the agent catalog with owners and 30-day usage, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Authentication and the Microsoft Graph permissions in the folder README. The agent catalog needs a Microsoft Agent 365 licence.
 - **Documentation:** [Copilot and Agents Usage](./Copilot-and-Agents-Usage/README.md)
+
+### Entra App Permissions
+
+Tools for checking what enterprise apps, including AI tools such as Gemini Enterprise, are allowed to do in your Microsoft 365 tenant.
+
+- **Scripts:** `Get-MttEnterpriseAppPermission.ps1` (module-ready function)
+- **Features:** Application and delegated permissions for every non-Microsoft enterprise app, with a watch-list flag for mail, files, sites and Teams message permissions, returned as objects you can export to CSV.
+- **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Applications, and the `Application.Read.All` and `Directory.Read.All` scopes.
+- **Documentation:** [Entra App Permissions](./Entra-App-Permissions/README.md)
 
 ### SharePoint Sites with Copilot Blocked
 
