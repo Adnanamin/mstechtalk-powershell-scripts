@@ -28,6 +28,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttUniquePermission.ps1` | [SharePoint-Unique-Permissions](./SharePoint-Unique-Permissions/) | Site, Library | PnP | [SharePoint unique permissions report](https://mstechtalk.com/sharepoint-unique-permissions-report-pnp-powershell/) |
 | `Get-MttListItem.ps1` | [SharePoint-Large-Lists](./SharePoint-Large-Lists/) | List | PnP | [Fix the 5,000-item list view threshold](https://mstechtalk.com/sharepoint-list-view-threshold-5000-fix/) |
 | `Get-MttClassicPublishingSite.ps1` | [SharePoint-Classic-Publishing](./SharePoint-Classic-Publishing/) | Site | PnP | [Find classic publishing sites](https://mstechtalk.com/find-classic-publishing-sites-sharepoint-online/) |
+| `Get-MttSharePointAgentFile.ps1` | [SharePoint-Agents](./SharePoint-Agents/) | Tenant, Site | PnP | [Find SharePoint .agent files before March 2027](https://mstechtalk.com/find-sharepoint-agent-files/) |
 | `Find-MttDeprecatedGraphEndpoint.ps1` | [Graph-SharedWithMe-Retirement](./Graph-SharedWithMe-Retirement/) | Local script files | None | [Graph sharedWithMe retirement](https://mstechtalk.com/graph-sharedwithme-recent-retired-search-api/) |
 | `Get-MttRecentDocument.ps1` | [Graph-SharedWithMe-Retirement](./Graph-SharedWithMe-Retirement/) | User | Graph | [Graph sharedWithMe retirement](https://mstechtalk.com/graph-sharedwithme-recent-retired-search-api/) |
 | `New-GuestInvitation.ps1` *(changes data)* | [SharePoint-OTP-Retirement](./SharePoint-OTP-Retirement/) | User | Graph | [SharePoint OTP retirement: guest access denied](https://mstechtalk.com/sharepoint-otp-retirement-guest-access-denied/) |
@@ -154,6 +155,15 @@ Tools for finding classic publishing sites before SharePoint Online blocks them 
 - **Features:** Publishing infrastructure and publishing feature status plus blocked templates for a site collection and every subsite, returned as objects you can export to CSV.
 - **Requirements:** PnP.PowerShell 3.x with your own Entra app, the SharePoint Administrator role and read access to each site.
 - **Documentation:** [SharePoint Classic Publishing](./SharePoint-Classic-Publishing/README.md)
+
+### SharePoint Agents (.agent files)
+
+Tools for finding SharePoint and OneDrive agents saved as .agent files before they stop working after March 2027.
+
+- **Script:** `Get-MttSharePointAgentFile.ps1` (module-ready function)
+- **Features:** Every .agent file found by a `FileType:agent` search, tenant-wide or in one site, with author, dates and days since last change, returned as objects you can export to CSV.
+- **Requirements:** PnP.PowerShell 3.x with your own Entra app and read access to the sites you want covered.
+- **Documentation:** [SharePoint Agents](./SharePoint-Agents/README.md)
 
 ### SharePoint HTML Pages
 
