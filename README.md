@@ -21,6 +21,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttSite.ps1` | [SharePoint-Site-Inventory](./SharePoint-Site-Inventory/) | Tenant | SPO | [Build a SharePoint site inventory: admin center and PowerShell](https://mstechtalk.com/sharepoint-site-inventory-powershell/) |
 | `Invoke-VersionTrim.ps1` *(changes data)* | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Get-MttOneDriveUsage.ps1` | [OneDrive-Storage-Quota](./OneDrive-Storage-Quota/) | Tenant, User | SPO | [Find OneDrive accounts near their quota](https://mstechtalk.com/find-onedrive-accounts-near-their-storage-quota-with-powershell/) |
+| `Test-OneDriveKfmReadiness.ps1` | [OneDrive-Known-Folder-Move](./OneDrive-Known-Folder-Move/) | Local PC | None | [OneDrive Known Folder Move not working? How to fix it](https://mstechtalk.com/onedrive-known-folder-move-still-broken-heres-the-fix/) |
 | `Get-MttBaselineSharePointSetting.ps1` | [SharePoint-Baseline-Security-Mode](./SharePoint-Baseline-Security-Mode/) | Tenant | SPO | [SharePoint Baseline Security Mode settings](https://mstechtalk.com/sharepoint-baseline-security-mode-2026/) |
 | `Get-MttCustomScriptSite.ps1` | [SharePoint-Baseline-Security-Mode](./SharePoint-Baseline-Security-Mode/) | Tenant, Site | SPO | [SharePoint Baseline Security Mode settings](https://mstechtalk.com/sharepoint-baseline-security-mode-2026/) |
 | `Get-MttArchivedFileStorage.ps1` | [SharePoint-File-Archive](./SharePoint-File-Archive/) | Tenant, Site | SPO | [Archive inactive SharePoint files](https://mstechtalk.com/sharepoint-archive-inactive-files/) |
@@ -106,6 +107,15 @@ Tools for finding OneDrive accounts near their quota or above the storage their 
 - **Features:** Storage used, quota, percentage of quota and storage above the licensed amount for every OneDrive or the users you give it, returned as objects you can export to CSV.
 - **Requirements:** SharePoint Online Management Shell and the SharePoint Administrator role.
 - **Documentation:** [OneDrive Storage Quota](./OneDrive-Storage-Quota/README.md)
+
+### OneDrive Known Folder Move
+
+A read-only check that shows why OneDrive Known Folder Move (folder backup) fails on a Windows PC.
+
+- **Script:** `Test-OneDriveKfmReadiness.ps1` (standalone, read-only), with a double-click launcher `Run-KfmCheck.cmd`
+- **Features:** Where Desktop, Documents and Pictures point, the OneDrive KFM policies that are set, the redirect-block policy, and files that block folder backup.
+- **Blog post:** [OneDrive Known Folder Move not working? How to fix it](https://mstechtalk.com/onedrive-known-folder-move-still-broken-heres-the-fix/)
+- **Documentation:** [OneDrive Known Folder Move](./OneDrive-Known-Folder-Move/README.md)
 
 ### SharePoint and Baseline Security Mode
 
