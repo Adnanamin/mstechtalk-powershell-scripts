@@ -2,6 +2,8 @@
 
 A collection of practical PowerShell scripts published alongside technical articles on [MSTechTalk](https://mstechtalk.com).
 
+Browse every script by area, with its step-by-step guide, in the **[Microsoft 365 PowerShell scripts library](https://mstechtalk.com/microsoft-365-powershell-scripts/)** on MSTechTalk.
+
 These scripts help IT professionals, Microsoft 365 administrators, consultants, and technology teams automate administrative tasks, generate reports, and better understand their Microsoft environments.
 
 ## Script Catalogue
