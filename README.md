@@ -44,6 +44,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Remove-AnyoneSharingLink.ps1` *(changes data)* | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site | PnP | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 | `Start-MttDagReport.ps1` | [SharePoint-Data-Access-Governance](./SharePoint-Data-Access-Governance/) | Tenant | SPO | [Find SharePoint oversharing before Copilot does](https://mstechtalk.com/sharepoint-oversharing-copilot-data-access-governance/) |
 | `Set-SiteLockState.ps1` *(changes data)* | [SharePoint-Site-Lifecycle](./SharePoint-Site-Lifecycle/) | Site | SPO | [SharePoint site lifecycle: inactive sites and storage](https://mstechtalk.com/sharepoint-site-lifecycle-inactive-sites/) |
+| `Copy-FolderToSharePoint.ps1` *(changes data)* | [SharePoint-Folder-Upload](./SharePoint-Folder-Upload/) | Library | PnP | [Upload a folder structure to SharePoint](https://mstechtalk.com/four-ways-to-upload-folder-structure-and-files-to-sharepoint/) |
 
 **Level** is what a script reports on. **Requires** is the sign-in it needs:
 
