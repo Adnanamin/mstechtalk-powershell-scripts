@@ -37,6 +37,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `New-GuestInvitation.ps1` *(changes data)* | [SharePoint-OTP-Retirement](./SharePoint-OTP-Retirement/) | User | Graph | [SharePoint OTP retirement: guest access denied](https://mstechtalk.com/sharepoint-otp-retirement-guest-access-denied/) |
 | `Invoke-GovernanceReport.ps1` | [SharePoint-Governance](./SharePoint-Governance/) | Tenant, Site | SPO, PnP (Graph optional) | [SharePoint governance: a complete plan in eight steps](https://mstechtalk.com/sharepoint-governance-plan-assessment/) |
 | `Get-MttSitePermission.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/) |
+| `Get-MttSitePermissionReport.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site, Library, Item | PnP | [SharePoint site permissions report with PnP PowerShell](https://mstechtalk.com/sharepoint-site-permissions-report/) |
 | `Remove-DirectUserGrant.ps1` *(changes data)* | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/) |
 | `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/) |
 | `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
@@ -155,6 +156,15 @@ Tools for listing everything on a SharePoint site that has stopped inheriting pe
 - **Features:** Libraries, lists, folders, files and list items with unique permissions, for one site or one library, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
 - **Documentation:** [SharePoint Unique Permissions](./SharePoint-Unique-Permissions/README.md)
+
+### SharePoint Site Permissions Report
+
+Tools for seeing who has access to a SharePoint site, and how they got it.
+
+- **Script:** `Get-MttSitePermissionReport.ps1` (module-ready function)
+- **Features:** Site collection admins, SharePoint group members, direct grants, and unique permissions on libraries, lists, folders, files, items and sharing links, one row per grant, returned as objects you can export to CSV.
+- **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
+- **Documentation:** [SharePoint Site Permissions](./SharePoint-Site-Permissions/README.md)
 
 ### SharePoint Large Lists
 

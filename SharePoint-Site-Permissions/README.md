@@ -31,6 +31,39 @@ Get-MttSitePermission -SiteUrl $SiteUrl | Export-Csv .\SitePermissions.csv -NoTy
 
 Tested on 6 December 2026 on six sites of the author's demo tenant (PowerShell 7.6, PnP.PowerShell 3.5.0).
 
+## Full report: Get-MttSitePermissionReport
+
+`Get-MttSitePermissionReport` goes further than `Get-MttSitePermission`. It returns one row per grant: site collection admins, SharePoint groups and each of their members, direct grants on the site, and unique permissions on libraries and lists. With `-IncludeItem` it also covers folders, files and list items with unique permissions, including sharing links. It is read-only and module-ready.
+
+| | |
+|---|---|
+| **Requires** | PnP |
+| **Level** | Site, Library, Item |
+| **PowerShell** | 7.4 or later |
+| **Module** | PnP.PowerShell 3.x (tested with 3.5.0) |
+| **Sign-in** | `Connect-PnPOnline` with your own Entra app registration (`-ClientId`) |
+| **Permissions** | Site collection admin on the site |
+
+```powershell
+$site = 'https://contoso.sharepoint.com/sites/HR'
+$clientId = '<your Entra app client ID>'
+$csv = '.\SitePermissions.csv'
+
+Connect-PnPOnline -Url $site -Interactive `
+    -ClientId $clientId
+. .\Get-MttSitePermissionReport.ps1
+$site | Get-MttSitePermissionReport -IncludeItem |
+    Export-Csv $csv -Encoding utf8BOM
+```
+
+Output columns: `SiteUrl`, `Scope`, `ObjectUrl`, `Principal`, `PrincipalType`, `Role`, `GrantedThrough`
+
+Members of Microsoft 365 and security groups are not expanded. Subsites, hidden lists and Limited Access are left out.
+
+Tested on 19 December 2026 on three sites (446, 374 and 885 rows) with PowerShell 7.6.11 and PnP.PowerShell 3.5.0.
+
+Blog post: [SharePoint site permissions report with PnP PowerShell](https://mstechtalk.com/sharepoint-site-permissions-report/)
+
 ## Change script: Remove-DirectUserGrant.ps1 (changes data)
 
 > **Warning:** with `-Apply` this script changes who has access to the site. Run it without `-Apply` first, read the plan CSV, and test on one site.
@@ -51,3 +84,5 @@ Tested in plan mode (no `-Apply`) on 6 December 2026 on the author's demo tenant
 ## Blog post
 
 [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/)
+
+[SharePoint site permissions report with PnP PowerShell](https://mstechtalk.com/sharepoint-site-permissions-report/)
