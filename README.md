@@ -28,6 +28,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttCustomScriptSite.ps1` | [SharePoint-Baseline-Security-Mode](./SharePoint-Baseline-Security-Mode/) | Tenant, Site | SPO | [SharePoint Baseline Security Mode settings](https://mstechtalk.com/sharepoint-baseline-security-mode-2026/) |
 | `Get-MttArchivedFileStorage.ps1` | [SharePoint-File-Archive](./SharePoint-File-Archive/) | Tenant, Site | SPO | [Archive inactive SharePoint files](https://mstechtalk.com/sharepoint-archive-inactive-files/) |
 | `Get-MttAnyoneSharingLink.ps1` | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site, Library | PnP | [Find Anyone links with PnP PowerShell](https://mstechtalk.com/find-anyone-links-sharepoint-pnp-powershell/) |
+| `Get-MttExternalSharingReport.ps1` | [SharePoint-External-Sharing](./SharePoint-External-Sharing/) | Site, Library, Item | PnP | [SharePoint external sharing report with PnP PowerShell](https://mstechtalk.com/sharepoint-external-sharing-report/) |
 | `Get-MttUniquePermission.ps1` | [SharePoint-Unique-Permissions](./SharePoint-Unique-Permissions/) | Site, Library | PnP | [SharePoint unique permissions report](https://mstechtalk.com/sharepoint-unique-permissions-report-pnp-powershell/) |
 | `Get-MttListItem.ps1` | [SharePoint-Large-Lists](./SharePoint-Large-Lists/) | List | PnP | [Fix the 5,000-item list view threshold](https://mstechtalk.com/sharepoint-list-view-threshold-5000-fix/) |
 | `Get-MttListItemCount.ps1` | [SharePoint-Large-Lists](./SharePoint-Large-Lists/) | Site | PnP | [SharePoint list item count](https://mstechtalk.com/sharepoint-difference-list-items-list-itemcount/) |
@@ -149,6 +150,15 @@ Tools for finding every Anyone (anonymous) sharing link on a SharePoint site.
 - **Features:** Every file and folder an Anyone link opens, with view or edit, the expiry date and a link ID to count the links themselves, for one site or one library, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
 - **Documentation:** [Anyone Links on a SharePoint Site](./SharePoint-Anyone-Sharing-Links/README.md)
+
+### SharePoint External Sharing Report
+
+Tools for seeing what a SharePoint site shares outside your organization.
+
+- **Script:** `Get-MttExternalSharingReport.ps1` (module-ready function)
+- **Features:** Anyone links, Specific people links sent to guests, and guests with direct or group access, with permission, expiry date, creator and created date, one row per share, returned as objects you can export to CSV.
+- **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
+- **Documentation:** [SharePoint External Sharing](./SharePoint-External-Sharing/README.md)
 
 ### SharePoint Unique Permissions
 
