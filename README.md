@@ -30,6 +30,8 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttAnyoneSharingLink.ps1` | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site, Library | PnP | [Find Anyone links with PnP PowerShell](https://mstechtalk.com/find-anyone-links-sharepoint-pnp-powershell/) |
 | `Get-MttUniquePermission.ps1` | [SharePoint-Unique-Permissions](./SharePoint-Unique-Permissions/) | Site, Library | PnP | [SharePoint unique permissions report](https://mstechtalk.com/sharepoint-unique-permissions-report-pnp-powershell/) |
 | `Get-MttListItem.ps1` | [SharePoint-Large-Lists](./SharePoint-Large-Lists/) | List | PnP | [Fix the 5,000-item list view threshold](https://mstechtalk.com/sharepoint-list-view-threshold-5000-fix/) |
+| `Get-MttListItemCount.ps1` | [SharePoint-Large-Lists](./SharePoint-Large-Lists/) | Site | PnP | [SharePoint list item count](https://mstechtalk.com/sharepoint-difference-list-items-list-itemcount/) |
+| `Get-MttHiddenList.ps1` | [SharePoint-Hidden-Lists](./SharePoint-Hidden-Lists/) | Site | PnP | [Find hidden lists in SharePoint Online](https://mstechtalk.com/get-list-hidden-lists-sharepoint-site/) |
 | `Get-MttClassicPublishingSite.ps1` | [SharePoint-Classic-Publishing](./SharePoint-Classic-Publishing/) | Site | PnP | [Find classic publishing sites](https://mstechtalk.com/find-classic-publishing-sites-sharepoint-online/) |
 | `Get-MttSharePointAgentFile.ps1` | [SharePoint-Agents](./SharePoint-Agents/) | Tenant, Site | PnP | [Find SharePoint .agent files before March 2027](https://mstechtalk.com/find-sharepoint-agent-files/) |
 | `Find-MttDeprecatedGraphEndpoint.ps1` | [Graph-SharedWithMe-Retirement](./Graph-SharedWithMe-Retirement/) | Local script files | None | [Graph sharedWithMe retirement](https://mstechtalk.com/graph-sharedwithme-recent-retired-search-api/) |
@@ -170,10 +172,19 @@ Tools for seeing who has access to a SharePoint site, and how they got it.
 
 Tools for reading SharePoint lists over the 5,000-item list view threshold.
 
-- **Script:** `Get-MttListItem.ps1` (module-ready function; replaces `Get-LargeListItem.ps1`)
+- **Scripts:** `Get-MttListItem.ps1` (module-ready function; replaces `Get-LargeListItem.ps1`) and `Get-MttListItemCount.ps1` (item count of every list on a site)
 - **Features:** Paged reads of every item, or only the items with one value in an indexed column, returned as objects you can export to CSV; warns before filtering on a column that isn't indexed.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
 - **Documentation:** [SharePoint Large Lists](./SharePoint-Large-Lists/README.md)
+
+### SharePoint Hidden Lists
+
+Tools for finding the lists and libraries that don't show in Site contents.
+
+- **Script:** `Get-MttHiddenList.ps1` (module-ready function; replaces the CSOM script in the 2017 post)
+- **Features:** Every hidden list on a site or on every site you pipe in, with item count and system-list flags; `-ExcludeSystemList` shows only lists someone hid.
+- **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
+- **Documentation:** [SharePoint Hidden Lists](./SharePoint-Hidden-Lists/README.md)
 
 ### SharePoint Classic Publishing
 

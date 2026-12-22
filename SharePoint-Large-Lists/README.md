@@ -75,6 +75,25 @@ New                  6
 
 [samples/InProgressTickets-sample.csv](samples/InProgressTickets-sample.csv) is the filtered output from that run.
 
+## Item counts for every list on a site
+
+`Get-MttListItemCount` returns the `ItemCount` of every list and library on a site, flags lists over 5,000 items, and accepts sites from the pipeline. `ItemCount` includes folders and isn't security trimmed, so it can be higher than what a user sees in a view.
+
+```powershell
+. .\Get-MttListItemCount.ps1
+Get-MttListItemCount -SiteUrl $SiteUrl | Sort-Object ItemCount -Descending | Format-Table Title, Type, ItemCount, OverThreshold
+# Lists over the threshold on every site (connect to the admin URL first):
+Get-PnPTenantSite | Get-MttListItemCount -MinimumItemCount 5000 | Export-Csv .\LargeLists.csv -NoTypeInformation -Encoding UTF8
+```
+
+| Parameter | Description |
+|---|---|
+| `-SiteUrl` | Site to check (alias `Url`). Accepts pipeline input. |
+| `-IncludeHidden` | Also return hidden lists. |
+| `-MinimumItemCount` | Only return lists with at least this many items. |
+
+Output: one `MSTechTalk.ListItemCount` object per list with `SiteUrl`, `Title`, `ListUrl`, `Type`, `ItemCount`, `OverThreshold`, `Hidden`, `IsSystemList`, `LastItemUserModifiedDate` and `ListId`.
+
 ## Important notes
 
 - An index only helps when the filtered result is under 5,000 items.
@@ -96,3 +115,4 @@ These scripts are provided as-is, without warranties. Review the code and test i
 ## Related article
 
 - [Fix: the number of items in this list exceeds the list view threshold](https://mstechtalk.com/sharepoint-list-view-threshold-5000-fix/)
+- [SharePoint list item count: List.Items.Count vs List.ItemCount](https://mstechtalk.com/sharepoint-difference-list-items-list-itemcount/)
