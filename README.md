@@ -181,7 +181,7 @@ Tools for reading SharePoint lists over the 5,000-item list view threshold.
 
 Tools for finding the lists and libraries that don't show in Site contents.
 
-- **Script:** `Get-MttHiddenList.ps1` (module-ready function; replaces the CSOM script in the 2017 post)
+- **Script:** `Get-MttHiddenList.ps1` (module-ready function; replaces the CSOM script in the 2019 post)
 - **Features:** Every hidden list on a site or on every site you pipe in, with item count and system-list flags; `-ExcludeSystemList` shows only lists someone hid.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
 - **Documentation:** [SharePoint Hidden Lists](./SharePoint-Hidden-Lists/README.md)

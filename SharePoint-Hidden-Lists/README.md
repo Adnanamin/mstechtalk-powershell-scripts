@@ -4,7 +4,7 @@
 
 It is a read-only report function for the planned **MSTechTalk.M365** module (see [CONVENTIONS.md](../CONVENTIONS.md)). It doesn't sign in and doesn't write files: you connect first, and pipe the result to `Export-Csv`.
 
-> **Replaces** the old CSOM script in the 2017 blog post, which signed in with `SharePointOnlineCredentials` (user name and password). That sign-in fails with MFA.
+> **Replaces** the old CSOM script in the original 2019 blog post, which signed in with `SharePointOnlineCredentials` (user name and password). That sign-in fails with MFA.
 
 ## Requirements
 
