@@ -31,7 +31,7 @@ function Get-MttListItemCount {
         Permissions: Delegated SharePoint AllSites.Read on your own Entra app; read access to each site;
                      SharePoint Administrator role to list sites with Get-PnPTenantSite
         Level:       Site
-        Tested:      Not yet tested
+        Tested:      22 Dec 2026, PnP.PowerShell 3.5.0 on PowerShell 7.6.11 (MST demo tenant root site: 29 visible lists)
     .LINK
         https://mstechtalk.com/sharepoint-difference-list-items-list-itemcount/
     #>
