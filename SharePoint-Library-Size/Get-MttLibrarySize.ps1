@@ -27,7 +27,7 @@ function Get-MttLibrarySize {
         Permissions: Delegated SharePoint AllSites.Read on your own Entra app; read access to each site;
                      SharePoint Administrator role to list sites with Get-PnPTenantSite
         Level:       Site
-        Tested:      Not yet tested
+        Tested:      23 Dec 2026, PnP.PowerShell 3.5.0 on PowerShell 7.6.11 (my tenant: Software Library 1,393 MB, same as Storage Metrics)
     .LINK
         https://mstechtalk.com/sharepoint-storage-matrics-check-size-document-library/
     #>
