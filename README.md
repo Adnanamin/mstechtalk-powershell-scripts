@@ -44,6 +44,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttSitePermissionReport.ps1` | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site, Library, Item | PnP | [SharePoint site permissions report with PnP PowerShell](https://mstechtalk.com/sharepoint-site-permissions-report/) |
 | `Remove-DirectUserGrant.ps1` *(changes data)* | [SharePoint-Site-Permissions](./SharePoint-Site-Permissions/) | Site | PnP | [SharePoint permissions governance: groups, not people](https://mstechtalk.com/sharepoint-permissions-governance-direct-access/) |
 | `Get-MttSiteOwner.ps1` | [SharePoint-Site-Owners](./SharePoint-Site-Owners/) | Site | PnP (Graph optional) | [SharePoint site owners: find sites nobody can manage](https://mstechtalk.com/sharepoint-site-owners-report-policy/) |
+| `Set-SiteCollectionAdmin.ps1` *(changes data)* | [SharePoint-Site-Admins](./SharePoint-Site-Admins/) | Site | SPO | [Set-SPOUser: add a site collection admin with PowerShell](https://mstechtalk.com/setting-sharepoint-online-site-collection-administrator-with-powershell/) |
 | `Get-MttSharingSetting.ps1` | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Tenant | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 | `Set-SiteSharing.ps1` *(changes data)* | [SharePoint-Sharing-Settings](./SharePoint-Sharing-Settings/) | Site | SPO | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
 | `Remove-AnyoneSharingLink.ps1` *(changes data)* | [SharePoint-Anyone-Sharing-Links](./SharePoint-Anyone-Sharing-Links/) | Site | PnP | [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/) |
@@ -178,6 +179,15 @@ Tools for seeing who has access to a SharePoint site, and how they got it.
 - **Features:** Site collection admins, SharePoint group members, direct grants, and unique permissions on libraries, lists, folders, files, items and sharing links, one row per grant, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, PnP.PowerShell 3.x and your own Entra app registration.
 - **Documentation:** [SharePoint Site Permissions](./SharePoint-Site-Permissions/README.md)
+
+### SharePoint Site Collection Admins
+
+Tools for adding or removing site collection admins across sites.
+
+- **Script:** `Set-SiteCollectionAdmin.ps1` (change script, supports `-WhatIf`)
+- **Features:** Adds or removes one user as site collection admin on one or many sites (pipeline or CSV input), skips sites that need no change, and returns the result and the admins after the change for each site.
+- **Requirements:** PowerShell 7.4 or later (or Windows PowerShell 5.1), Microsoft.Online.SharePoint.PowerShell and the SharePoint Administrator role.
+- **Documentation:** [SharePoint Site Admins](./SharePoint-Site-Admins/README.md)
 
 ### SharePoint Large Lists
 
