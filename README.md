@@ -20,6 +20,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Start-MttVersionStorageReport.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Get-MttVersionStorageReportStatus.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Measure-MttVersionStorage.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library, File | None | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
+| `Get-MttVersionStorageReport.ps1` | [SharePoint-Version-Storage](./SharePoint-Version-Storage/) | Site, Library | SPO | [SharePoint version history limits: report and set them](https://mstechtalk.com/sharepoint-version-history-limits/) |
 | `Get-MttSite.ps1` | [SharePoint-Site-Inventory](./SharePoint-Site-Inventory/) | Tenant | SPO | [Build a SharePoint site inventory: admin center and PowerShell](https://mstechtalk.com/sharepoint-site-inventory-powershell/) |
 | `Invoke-VersionTrim.ps1` *(changes data)* | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Get-MttOneDriveUsage.ps1` | [OneDrive-Storage-Quota](./OneDrive-Storage-Quota/) | Tenant, User | SPO | [Find OneDrive accounts near their quota](https://mstechtalk.com/find-onedrive-accounts-near-their-storage-quota-with-powershell/) |
@@ -107,6 +108,15 @@ Tools for finding what is filling a SharePoint site, measuring version history s
 - **Features:** Top sites by storage, version storage report jobs, version history analysis per file, library and user, what-if estimates, version limits and trim jobs.
 - **Requirements:** SharePoint Online Management Shell and the SharePoint Administrator role. `Measure-MttVersionStorage.ps1` needs no module.
 - **Documentation:** [SharePoint Site and Tenant Storage](./SharePoint-Site-and-Tenant-Storage/README.md)
+
+### SharePoint Version History Limits
+
+Tools for checking how many versions SharePoint keeps and what they cost in storage.
+
+- **Script:** `Get-MttVersionStorageReport.ps1` (module-ready function)
+- **Features:** Organization, site and library version limits side by side, with the version count, version storage and its share of the site, returned as objects you can export to CSV.
+- **Requirements:** SharePoint Online Management Shell and the SharePoint Administrator role.
+- **Documentation:** [SharePoint Version Storage](./SharePoint-Version-Storage/README.md)
 
 ### OneDrive Storage Quota
 
