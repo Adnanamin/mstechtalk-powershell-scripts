@@ -16,7 +16,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttCopilotContainer.ps1` | [Copilot-Workspaces-Storage](./Copilot-Workspaces-Storage/) | Tenant | SPO | [Copilot Workspaces for admins](https://mstechtalk.com/copilot-workspaces-admin-storage-security/) |
 | `Get-MttCopilotBlockedSite.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant, Site | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
 | `Start-MttRcdInsightsReport.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
-| `Get-MttSiteStorage.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Tenant, Site | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
+| `Get-MttSiteStorage.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Tenant, Site | SPO | [SharePoint storage report with PowerShell for all sites](https://mstechtalk.com/sharepoint-storage-report-powershell/) |
 | `Start-MttVersionStorageReport.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Get-MttVersionStorageReportStatus.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library | SPO | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
 | `Measure-MttVersionStorage.ps1` | [SharePoint-Site-and-Tenant-Storage](./SharePoint-Site-and-Tenant-Storage/) | Site, Library, File | None | [Find what is filling a SharePoint site](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) |
@@ -105,7 +105,7 @@ The starting point for tenant-wide reports: every SharePoint site in one call.
 Tools for finding what is filling a SharePoint site, measuring version history storage and trimming old versions.
 
 - **Scripts:** `Get-MttSiteStorage.ps1` (module-ready function; replaces `Get-TopSitesByStorage.ps1`), `Start-MttVersionStorageReport.ps1` and `Get-MttVersionStorageReportStatus.ps1` (module-ready functions; replace `Start-VersionStorageReport.ps1`), `Measure-MttVersionStorage.ps1` (module-ready function; replaces `Measure-VersionStorageReport.ps1`), `Invoke-VersionTrim.ps1`
-- **Features:** Top sites by storage, version storage report jobs, version history analysis per file, library and user, what-if estimates, version limits and trim jobs.
+- **Features:** Sites by storage with their share of the tenant (OneDrive optional), version storage report jobs, version history analysis per file, library and user, what-if estimates, version limits and trim jobs.
 - **Requirements:** SharePoint Online Management Shell and the SharePoint Administrator role. `Measure-MttVersionStorage.ps1` needs no module.
 - **Documentation:** [SharePoint Site and Tenant Storage](./SharePoint-Site-and-Tenant-Storage/README.md)
 

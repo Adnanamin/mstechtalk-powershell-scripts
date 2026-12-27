@@ -1,12 +1,12 @@
 # SharePoint site and tenant storage
 
-Scripts and functions for the MSTechTalk post [How to find what is filling a SharePoint site and free up tenant storage](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) by Adnan Amin.
+Scripts and functions for the MSTechTalk post [How to find what is filling a SharePoint site and free up tenant storage](https://mstechtalk.com/how-to-find-what-is-filling-a-sharepoint-site-and-free-up-tenant-storage/) by Adnan Amin. `Get-MttSiteStorage` also has its own post: [SharePoint storage report with PowerShell for all sites](https://mstechtalk.com/sharepoint-storage-report-powershell/).
 
 Four of them use the **SharePoint Online Management Shell** (`Microsoft.Online.SharePoint.PowerShell`). `Measure-MttVersionStorage.ps1` only reads a CSV on your machine and needs no module.
 
 | Script | What it does | Changes anything? |
 |---|---|---|
-| `Get-MttSiteStorage.ps1` | Report function: lists sites by the storage they use, largest first, with last change date | No |
+| `Get-MttSiteStorage.ps1` | Report function: lists sites by the storage they use, largest first, with their share of the tenant storage and last change date | No |
 | `Start-MttVersionStorageReport.ps1` | Function: starts Microsoft's version storage report job for a site, OneDrive or library | Creates the report CSV only |
 | `Get-MttVersionStorageReportStatus.ps1` | Report function: shows the status of that job | No |
 | `Measure-MttVersionStorage.ps1` | Report function: reads the finished report and returns version history size per file, or the totals, and what a trim would free | No |
@@ -25,10 +25,10 @@ Four of them use the **SharePoint Online Management Shell** (`Microsoft.Online.S
 
 `Get-MttSiteStorage` is a read-only report function for the planned **MSTechTalk.M365** module (see [CONVENTIONS.md](../CONVENTIONS.md)). It replaces `Get-TopSitesByStorage.ps1`: it doesn't sign in or write the CSV itself, `-Top` is optional, and `-SiteUrl` checks one site or a few.
 
-In PowerShell 7, import the module with `-UseWindowsPowerShell`, as Microsoft requires. In Windows PowerShell 5.1, leave that line out.
+In PowerShell 7, import the module before you connect, because it doesn't load by itself. In Windows PowerShell 5.1, leave that line out.
 
 ```powershell
-Import-Module Microsoft.Online.SharePoint.PowerShell -UseWindowsPowerShell
+Import-Module Microsoft.Online.SharePoint.PowerShell
 Connect-SPOService -Url https://contoso-admin.sharepoint.com
 . .\Get-MttSiteStorage.ps1
 Get-MttSiteStorage -Top 25 | Export-Csv .\SiteStorage.csv -NoTypeInformation -Encoding UTF8
@@ -42,10 +42,11 @@ Get-MttSiteStorage | Where-Object { $_.StorageUsedGB -gt 100 -and $_.DaysSinceLa
 
 | Parameter | Description |
 |---|---|
-| `-SiteUrl` | One or more sites to report on (alias `Url`). Accepts pipeline input. Leave it out for every site in the tenant (OneDrive excluded). |
+| `-SiteUrl` | One or more sites to report on (alias `Url`). Accepts pipeline input. Leave it out for every site in the tenant. |
 | `-Top` | Return only this many sites, the largest first. Leave it out to return them all. |
+| `-IncludeOneDrive` | Also include OneDrive accounts when it reads every site. |
 
-One `MSTechTalk.SiteStorage` object per site, largest first: `SiteUrl`, `Title`, `Template`, `StorageUsedGB`, `StorageQuotaGB`, `PercentUsed`, `LastContentModified` and `DaysSinceLastChange`. `-Verbose` also shows the number of sites and the total storage they use. See `templates/TopSitesByStorage-template.csv` for the layout.
+One `MSTechTalk.SiteStorage` object per site, largest first: `SiteUrl`, `Title`, `Template`, `StorageUsedGB`, `StorageQuotaGB`, `PercentUsed`, `TenantSharePct`, `LastContentModified` and `DaysSinceLastChange`. `TenantSharePct` is the site's share of the organization's SharePoint storage. `-Verbose` also shows the number of sites, the storage they use and the total available. See `templates/TopSitesByStorage-template.csv` for the layout.
 
 | | |
 |---|---|
@@ -53,7 +54,7 @@ One `MSTechTalk.SiteStorage` object per site, largest first: `SiteUrl`, `Title`,
 | **Level** | Tenant, Site |
 | **Permissions** | SharePoint Administrator |
 
-On the demo tenant it read 72 sites in a second or two, in PowerShell 7 and 5.1, with the same top 25 as the old script.
+Tested on 22 December 2026 with PowerShell 7.6.11 and SPO module 16.0.27814.
 
 ### 2. Start the version storage report on one of them
 
@@ -199,7 +200,7 @@ Changing limits only affects versions created from now on. The trim job is what 
 | `AutomaticPolicyExpirationDate` | When it would expire under automatic limits |
 | `TargetExpirationDate` | Same as current at first. Edit it to model a different schedule in Microsoft's analysis tools |
 
-**`TopSitesByStorage-template.csv`** shows the output of `Get-MttSiteStorage` exported to CSV: `SiteUrl`, `Title`, `Template`, `StorageUsedGB`, `StorageQuotaGB`, `PercentUsed`, `LastContentModified`, `DaysSinceLastChange`.
+**`TopSitesByStorage-template.csv`** shows the output of `Get-MttSiteStorage` exported to CSV: `SiteUrl`, `Title`, `Template`, `StorageUsedGB`, `StorageQuotaGB`, `PercentUsed`, `TenantSharePct`, `LastContentModified`, `DaysSinceLastChange`.
 
 ## References
 
