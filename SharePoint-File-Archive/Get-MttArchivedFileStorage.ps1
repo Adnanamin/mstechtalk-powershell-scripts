@@ -47,8 +47,8 @@ function Get-MttArchivedFileStorage {
         Requires:    SPO (ArchivedFileDiskUsed and AllowFileArchive are only returned by Get-SPOSite; PnP has no equivalent)
         Permissions: SharePoint Administrator
         Level:       Tenant, Site
-        Tested:      18 November 2026 on the MST demo tenant, sites piped from Get-SPOSite (Windows PowerShell 5.1,
-                     SPO module 16.0.27814.12015). The no-parameter, whole-tenant run is not tested yet.
+        Tested:      23 December 2026 in my tenant: 16 sites piped from Get-SPOSite, and the whole tenant
+                     of 141 sites (Windows PowerShell 5.1, SPO module 16.0.27814.12015).
         No #Requires -Modules line: in PowerShell 7 that line would load the module without
         -UseWindowsPowerShell, so the function checks for it in begin instead.
     .LINK
