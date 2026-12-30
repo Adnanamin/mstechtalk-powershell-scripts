@@ -13,6 +13,9 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 | `Get-MttCopilotUsage.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant, User | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
 | `Get-MttCopilotAgent.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
 | `Get-MttEnterpriseAppPermission.ps1` | [Entra-App-Permissions](./Entra-App-Permissions/) | Tenant | Graph | [What can Gemini Enterprise do in your Microsoft 365 tenant?](https://mstechtalk.com/gemini-enterprise-microsoft-365-permissions/) |
+| `Get-MttLicenseUsage.ps1` | [Microsoft-365-License-Report](./Microsoft-365-License-Report/) | Tenant | Graph | [Microsoft 365 license report with PowerShell](https://mstechtalk.com/microsoft-365-license-report-powershell/) |
+| `Get-MttUserLicense.ps1` | [Microsoft-365-License-Report](./Microsoft-365-License-Report/) | Tenant, User | Graph | [Microsoft 365 license report with PowerShell](https://mstechtalk.com/microsoft-365-license-report-powershell/) |
+| `Connect-GraphWithCode.ps1` *(sign-in helper)* | [Microsoft-365-License-Report](./Microsoft-365-License-Report/) | Session | Graph | [Microsoft 365 license report with PowerShell](https://mstechtalk.com/microsoft-365-license-report-powershell/) |
 | `Get-MttCopilotContainer.ps1` | [Copilot-Workspaces-Storage](./Copilot-Workspaces-Storage/) | Tenant | SPO | [Copilot Workspaces for admins](https://mstechtalk.com/copilot-workspaces-admin-storage-security/) |
 | `Get-MttCopilotBlockedSite.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant, Site | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
 | `Start-MttRcdInsightsReport.ps1` | [SharePoint-Copilot-Blocked-Sites](./SharePoint-Copilot-Blocked-Sites/) | Tenant | SPO | [Find SharePoint sites with Copilot blocked](https://mstechtalk.com/find-sharepoint-sites-copilot-blocked/) |
@@ -81,6 +84,15 @@ Tools for checking what enterprise apps, including AI tools such as Gemini Enter
 - **Features:** Application and delegated permissions for every non-Microsoft enterprise app, with a watch-list flag for mail, files, sites and Teams message permissions, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Applications, and the `Application.Read.All` and `Directory.Read.All` scopes.
 - **Documentation:** [Entra App Permissions](./Entra-App-Permissions/README.md)
+
+### Microsoft 365 License Report
+
+Tools for finding Microsoft 365 licenses that nobody uses before a renewal.
+
+- **Scripts:** `Get-MttLicenseUsage.ps1` and `Get-MttUserLicense.ps1` (module-ready functions), and the sign-in helper `Connect-GraphWithCode.ps1`
+- **Features:** Purchased, assigned and unassigned licenses per product, and the licenses of every user with the last successful sign-in, returned as objects you can export to CSV.
+- **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Users, Microsoft.Graph.Identity.DirectoryManagement, and the scopes in the folder README. The last sign-in needs Microsoft Entra ID P1 or P2.
+- **Documentation:** [Microsoft 365 License Report](./Microsoft-365-License-Report/README.md)
 
 ### SharePoint Sites with Copilot Blocked
 
