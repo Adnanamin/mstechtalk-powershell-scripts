@@ -29,6 +29,20 @@ Get-MttSharingSetting | Export-Csv .\SharingSettings.csv -NoTypeInformation -Enc
 
 Tested on 6 December 2026 on the author's demo tenant (PowerShell 7.6, SharePoint Online Management Shell 16.0.27814.12015).
 
+## Default sharing link per site: Get-MttDefaultSharingLink
+
+`Get-MttDefaultSharingLink` shows which link the Share dialog selects first on each site, and whether the value is set on the site or taken from the organization. `DefaultsToAnyone` is True only when the default is Anyone and the site also allows Anyone links. It is read-only and uses the same sign-in, module and role as above.
+
+```powershell
+Connect-SPOService -Url https://contoso-admin.sharepoint.com
+. .\Get-MttDefaultSharingLink.ps1
+Get-SPOSite -Limit All | Get-MttDefaultSharingLink | Export-Csv .\DefaultSharingLinks.csv -NoTypeInformation -Encoding UTF8
+```
+
+Output columns: `SiteUrl`, `Title`, `SharingCapability`, `LinkType`, `LinkTypeFrom`, `LinkPermission`, `PermissionFrom`, `DefaultsToAnyone`.
+
+Tested on 31 December 2026 on the author's tenant (Windows PowerShell 5.1, SharePoint Online Management Shell 16.0.27814.12015).
+
 ## Change script: Set-SiteSharing.ps1 (changes data)
 
 > **Warning:** with `-Apply` this script changes the external sharing setting of the sites you name. Lowering a site from Anyone stops its Anyone links working. Run it without `-Apply` first.
@@ -44,6 +58,7 @@ To undo, run it again with the `CurrentValue` from the plan CSV.
 
 Tested in plan mode (no `-Apply`) on 6 December 2026 on the author's demo tenant.
 
-## Blog post
+## Blog posts
 
-[SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/)
+- [SharePoint external sharing governance: settings and links](https://mstechtalk.com/sharepoint-external-sharing-governance/)
+- [Change the default sharing link in SharePoint and OneDrive](https://mstechtalk.com/change-default-sharing-link-sharepoint-onedrive/)
