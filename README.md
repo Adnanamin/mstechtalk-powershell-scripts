@@ -12,6 +12,7 @@ These scripts help IT professionals, Microsoft 365 administrators, consultants, 
 |---|---|---|---|---|
 | `Get-MttCopilotUsage.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant, User | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
 | `Get-MttCopilotAgent.ps1` | [Copilot-and-Agents-Usage](./Copilot-and-Agents-Usage/) | Tenant | Graph | [Monitor Copilot and agents usage](https://mstechtalk.com/how-to-monitor-microsoft-365-copilot-and-agents-usage-in-your-organization/) |
+| `Get-MttAppCredential.ps1` | [Entra-App-Credentials](./Entra-App-Credentials/) | Tenant | Graph | [Entra app client secrets: find them all with PowerShell](https://mstechtalk.com/entra-app-client-secrets-report/) |
 | `Get-MttEnterpriseAppPermission.ps1` | [Entra-App-Permissions](./Entra-App-Permissions/) | Tenant | Graph | [What can Gemini Enterprise do in your Microsoft 365 tenant?](https://mstechtalk.com/gemini-enterprise-microsoft-365-permissions/) |
 | `Get-MttLicenseUsage.ps1` | [Microsoft-365-License-Report](./Microsoft-365-License-Report/) | Tenant | Graph | [Microsoft 365 license report with PowerShell](https://mstechtalk.com/microsoft-365-license-report-powershell/) |
 | `Get-MttUserLicense.ps1` | [Microsoft-365-License-Report](./Microsoft-365-License-Report/) | Tenant, User | Graph | [Microsoft 365 license report with PowerShell](https://mstechtalk.com/microsoft-365-license-report-powershell/) |
@@ -77,6 +78,15 @@ Tools for reporting on Microsoft 365 Copilot usage and discovering agents in you
 - **Features:** Copilot usage per user with last activity per app and prompt counts, and the agent catalog with owners and 30-day usage, returned as objects you can export to CSV.
 - **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Authentication and the Microsoft Graph permissions in the folder README. The agent catalog needs a Microsoft Agent 365 licence.
 - **Documentation:** [Copilot and Agents Usage](./Copilot-and-Agents-Usage/README.md)
+
+### Entra App Credentials
+
+Tools for finding client secrets and certificates on the apps in your Microsoft Entra tenant.
+
+- **Scripts:** `Get-MttAppCredential.ps1` (module-ready function)
+- **Features:** One row for each client secret, certificate and SAML signing certificate on app registrations and enterprise apps, with end date, days left, lifetime, owners and last use, returned as objects you can export to CSV.
+- **Requirements:** PowerShell 7.4 or later, Microsoft.Graph.Authentication, and the `Application.Read.All` and `AuditLog.Read.All` scopes.
+- **Documentation:** [Entra App Credentials](./Entra-App-Credentials/README.md)
 
 ### Entra App Permissions
 
